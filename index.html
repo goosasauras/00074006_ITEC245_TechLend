@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>techlend</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- defer runs scripts after the page loads, in this order -->
+  <script src="js/config.js" defer></script>
+  <script src="js/models.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>techlend</h1>
+    <!-- data-page says which section a button opens -->
+    <nav id="nav">
+      <button data-page="dash">dashboard</button>
+      <button data-page="equip">equipment</button>
+      <button data-page="borrow">borrowers</button>
+      <button data-page="loans">loans</button>
+      <button data-page="reports">reports</button>
+    </nav>
+  </header>
+  <main>
+    <section id="dash"><h2>dashboard</h2></section>
+    <section id="equip" hidden><h2>equipment</h2></section>
+    <section id="borrow" hidden><h2>borrowers</h2></section>
+    <section id="loans" hidden><h2>loans</h2></section>
+    <section id="reports" hidden><h2>reports</h2></section>
+  </main>
+</body>
+</html>
