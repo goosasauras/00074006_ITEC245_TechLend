@@ -11,6 +11,7 @@
   <script src="js/storage.js" defer></script>
   <script src="js/validation.js" defer></script>
   <script src="js/ui.js" defer></script>
+  <script src="js/loans.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -71,8 +72,71 @@
         <tbody id="irows"></tbody>
       </table>
     </section>
-    <section id="borrow" hidden><h2>borrowers</h2></section>
-    <section id="loans" hidden><h2>loans</h2></section>
+    <section id="borrow" hidden>
+      <h2>borrowers</h2>
+      <!-- form to add or edit a borrower -->
+      <form id="bform" novalidate>
+        <label for="btype">type</label>
+        <select id="btype" name="type">
+          <option>student</option><option>staff</option>
+        </select>
+        <label for="bid">borrower id</label>
+        <input id="bid" name="id" aria-describedby="bform-id">
+        <small id="bform-id"></small>
+        <label for="bname">full name</label>
+        <input id="bname" name="name" aria-describedby="bform-name">
+        <small id="bform-name"></small>
+        <label for="bemail">email</label>
+        <input id="bemail" name="email" type="email" aria-describedby="bform-email">
+        <small id="bform-email"></small>
+        <label for="bphone">mobile</label>
+        <input id="bphone" name="phone" type="tel" aria-describedby="bform-phone">
+        <small id="bform-phone"></small>
+        <button>save borrower</button>
+        <button type="reset">clear</button>
+      </form>
+      <label for="bsearch">search</label>
+      <input id="bsearch">
+      <table>
+        <thead><tr>
+          <th>id</th><th>name</th><th>type</th><th>email</th>
+          <th>mobile</th><th>owes (TT$)</th><th>actions</th>
+        </tr></thead>
+        <tbody id="brows"></tbody>
+      </table>
+    </section>
+    <section id="loans" hidden>
+      <h2>loans</h2>
+      <!-- form to issue a loan -->
+      <form id="lform" novalidate>
+        <label for="lid">borrower id</label>
+        <input id="lid" name="id" aria-describedby="lform-id">
+        <small id="lform-id"></small>
+        <label for="ltag">asset tag</label>
+        <input id="ltag" name="tag" aria-describedby="lform-tag">
+        <small id="lform-tag"></small>
+        <label for="lstart">loan date</label>
+        <input id="lstart" name="start" type="date" aria-describedby="lform-start">
+        <small id="lform-start"></small>
+        <label for="ldue">due date</label>
+        <input id="ldue" name="due" type="date" aria-describedby="lform-due">
+        <small id="lform-due"></small>
+        <button>issue loan</button>
+      </form>
+      <!-- condition used when a return button is clicked -->
+      <label for="rcond">return condition</label>
+      <select id="rcond">
+        <option>good</option><option>fair</option><option>damaged</option>
+      </select>
+      <p id="bill" role="status"></p>
+      <table>
+        <thead><tr>
+          <th>ref</th><th>item</th><th>borrower</th><th>loan date</th><th>due date</th>
+          <th>status</th><th>days over</th><th>late fee (TT$)</th><th>actions</th>
+        </tr></thead>
+        <tbody id="lrows"></tbody>
+      </table>
+    </section>
     <section id="reports" hidden><h2>reports</h2></section>
   </main>
 </body>

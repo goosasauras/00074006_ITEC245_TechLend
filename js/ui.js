@@ -12,7 +12,7 @@ const say = (text) => {
 // puts each error beside its field and focuses the first one
 const showerrors = (form, e) => {
   [...form.elements].filter((f) => f.name).forEach((f) => {
-    const box = el(form.id + "-" + f.name);
+    const box = el(form.getAttribute("id") + "-" + f.name);
     if (box) box.textContent = e[f.name] || "";
     f.setAttribute("aria-invalid", Boolean(e[f.name]));
   });
@@ -104,3 +104,90 @@ el("equip").addEventListener("click", (ev) => {
 });
 
 drawitems();
+
+// id of the borrower being edited, empty when adding
+let old = "";
+
+// draws the borrower table
+const drawpeople = () => {
+  const q = el("bsearch").value.trim().toLowerCase();
+  const list = people.filter((p) => (p.id + " " + p.name).toLowerCase().includes(q));
+
+  el("brows").replaceChildren(...list.map((p) => {
+    const row = document.createElement("tr");
+    [p.id, p.name, p.type, p.email, p.phone, p.bal.toFixed(2)].forEach((t) => cell(row, t));
+    const box = cell(row, "");
+    btn(box, "edit", "edit", p.id);
+    btn(box, "delete", "delete", p.id);
+    if (p.bal > 0) btn(box, "paid", "paid", p.id);
+    return row;
+  }));
+  if (!list.length) cell(el("brows").insertRow(), "no borrowers found").colSpan = 7;
+};
+
+// adds a new borrower or saves an edit
+el("bform").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const form = ev.target;
+  const d = Object.fromEntries(new FormData(form));
+  const person = people.find((p) => p.id === old);
+  d.id = person ? person.id : d.id.trim().toUpperCase();
+  d.type = person ? person.type : d.type;
+  d.name = d.name.trim();
+  d.email = d.email.trim();
+  d.phone = d.phone.trim();
+  if (!showerrors(form, checkperson(d, form.elements.email, old))) return;
+  if (person) Object.assign(person, d);
+  else people.push(Object.assign(new borrower(), d, { bal: 0 }));
+  save();
+  form.reset();
+  drawpeople();
+  say("borrower saved");
+});
+
+// leaves edit mode and clears old errors
+el("bform").addEventListener("reset", () => {
+  old = "";
+  el("bid").readOnly = false;
+  el("btype").disabled = false;
+  showerrors(el("bform"), {});
+});
+
+// one listener handles edit, delete and paid
+el("borrow").addEventListener("click", (ev) => {
+  const { act, key } = ev.target.dataset;
+  if (!act) return;
+  const p = people.find((x) => x.id === key);
+  if (!p) return say("borrower not found");
+
+  if (act === "edit") {
+    el("bform").reset();
+    old = p.id;
+    ["type", "id", "name", "email", "phone"].forEach((f) => (el("b" + f).value = p[f]));
+    el("bid").readOnly = true;
+    el("btype").disabled = true;
+    return el("bphone").focus();
+  }
+  if (act === "delete") {
+    if (loans.some((l) => l.id === key && !l.ret)) return say("cannot delete, loan still active");
+    if (!confirm("delete " + p.name + "?")) return;
+    people = people.filter((x) => x.id !== key);
+    el("bform").reset();
+  }
+  if (act === "paid") {
+    if (!confirm("mark balance as paid?")) return;
+    p.bal = 0;
+  }
+  save();
+  drawpeople();
+  say("borrower updated");
+});
+
+// searches as the officer types
+el("bsearch").value = sessionStorage.getItem("bsearch") || "";
+el("bsearch").addEventListener("input", () => {
+  sessionStorage.setItem("bsearch", el("bsearch").value);
+  drawpeople();
+});
+
+drawpeople();
