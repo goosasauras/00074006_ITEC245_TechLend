@@ -1,0 +1,20 @@
+/* light colours */
+body { --bg: #ffffff; --text: #111111; --line: #777777; --bad: #a40000;
+  font: 16px/1.5 sans-serif; margin: 0; padding: 1rem;
+  background: var(--bg); color: var(--text); min-height: 100vh; }
+/* dark colours */
+body.dark { --bg: #161616; --text: #eeeeee; --line: #999999; --bad: #ff9c9c; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem; }
+form { display: grid; gap: .25rem; max-width: 22rem; margin-bottom: 1rem; }
+input, select, button { font: inherit; padding: .35rem; }
+section { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { border: 1px solid var(--line); padding: .4rem; text-align: left; }
+small, .late { color: var(--bad); }
+[aria-invalid="true"] { border: 2px solid var(--bad); }
+:focus-visible { outline: 3px solid #2f7ed8; }
+/* phone layout */
+@media (max-width: 500px) {
+  body { padding: .5rem; }
+  nav button, form { width: 100%; max-width: none; }
+}
