@@ -25,9 +25,52 @@
       <button data-page="reports">reports</button>
     </nav>
   </header>
+  <!-- success and error messages appear here -->
+  <p id="msg" role="status"></p>
   <main>
     <section id="dash"><h2>dashboard</h2></section>
-    <section id="equip" hidden><h2>equipment</h2></section>
+    <section id="equip" hidden>
+      <h2>equipment</h2>
+      <!-- form to add an item -->
+      <form id="iform" novalidate>
+        <label for="icat">category</label>
+        <select id="icat" name="cat">
+          <option>laptop</option><option>camera</option><option>projector</option>
+        </select>
+        <label for="itag">asset tag</label>
+        <input id="itag" name="tag" aria-describedby="iform-tag">
+        <small id="iform-tag"></small>
+        <label for="iname">name</label>
+        <input id="iname" name="name" aria-describedby="iform-name">
+        <small id="iform-name"></small>
+        <label for="ivalue">value (TT$)</label>
+        <input id="ivalue" name="value" type="number" aria-describedby="iform-value">
+        <small id="iform-value"></small>
+        <button>add item</button>
+      </form>
+      <!-- search and filters -->
+      <label for="isearch">search</label>
+      <input id="isearch">
+      <label for="fcat">category</label>
+      <select id="fcat">
+        <option value="">all</option><option>laptop</option><option>camera</option><option>projector</option>
+      </select>
+      <label for="fstat">status</label>
+      <select id="fstat">
+        <option value="">all</option><option>available</option><option>on loan</option>
+        <option>under maintenance</option><option>service due</option><option>retired</option>
+      </select>
+      <table>
+        <thead><tr>
+          <th><button data-sort="tag">tag</button></th>
+          <th><button data-sort="name">name</button></th>
+          <th><button data-sort="value">value (TT$)</button></th>
+          <th><button data-sort="status">status</button></th>
+          <th>actions</th>
+        </tr></thead>
+        <tbody id="irows"></tbody>
+      </table>
+    </section>
     <section id="borrow" hidden><h2>borrowers</h2></section>
     <section id="loans" hidden><h2>loans</h2></section>
     <section id="reports" hidden><h2>reports</h2></section>
