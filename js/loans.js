@@ -15,6 +15,8 @@ const drawloans = () => {
     const row = document.createElement("tr");
     [l.ref, l.tag, l.id, l.start, l.due, l.status, l.daysover(), l.late(item.value).toFixed(2)]
       .forEach((t) => cell(row, t));
+    // highlights overdue rows, the status text also says overdue
+    if (!l.ret && l.daysover() > 0) row.classList.add("late");
     const box = cell(row, "");
     if (!l.ret) btn(box, "return", "return", l.ref);
     return row;
@@ -53,7 +55,7 @@ el("loans").addEventListener("click", (ev) => {
   const l = loans.find((x) => x.ref === key);
   const item = items.find((i) => i.tag === l.tag);
   const p = people.find((x) => x.id === l.id);
-  const cond = el("rcond").value;
+  const cond = document.querySelector('input[name="rcond"]:checked').value;
   if (!confirm("return " + l.tag + " as " + cond + "?")) return;
 
   // works out the bill and updates the item and balance

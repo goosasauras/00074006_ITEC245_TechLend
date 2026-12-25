@@ -69,21 +69,39 @@ class equipment {
 
 // laptops have no deposit
 class laptop extends equipment {
+  // super runs the equipment constructor first, then adds the daily rate
+  constructor(...args) {
+    super(...args);
+    this.rate = 0;
+  }
+
   get cat() { return "laptop"; }
   deposit() { return 0; }
 }
 
 // cameras charge students per day
 class camera extends equipment {
+  // super runs the equipment constructor first, then adds the daily rate
+  constructor(...args) {
+    super(...args);
+    this.rate = p4;
+  }
+
   get cat() { return "camera"; }
-  fee(n, type) { return type === "staff" ? 0 : n * p4; }
+  fee(n, type) { return type === "staff" ? 0 : n * this.rate; }
 }
 
 // projectors are for staff only, who pay no fee
 class projector extends equipment {
+  // super runs the equipment constructor first, then adds the daily rate
+  constructor(...args) {
+    super(...args);
+    this.rate = 40;
+  }
+
   get cat() { return "projector"; }
   canlend(type) { return type === "staff"; }
-  fee(n, type) { return type === "staff" ? 0 : n * 40; }
+  fee(n, type) { return type === "staff" ? 0 : n * this.rate; }
 }
 
 // turns saved data back into the right class

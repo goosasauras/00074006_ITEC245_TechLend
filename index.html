@@ -124,10 +124,15 @@
         <button>issue loan</button>
       </form>
       <!-- condition used when a return button is clicked -->
-      <label for="rcond">return condition</label>
-      <select id="rcond">
-        <option>good</option><option>fair</option><option>damaged</option>
-      </select>
+      <fieldset>
+        <legend>return condition</legend>
+        <input type="radio" id="rgood" name="rcond" value="good" checked>
+        <label for="rgood">good</label>
+        <input type="radio" id="rfair" name="rcond" value="fair">
+        <label for="rfair">fair</label>
+        <input type="radio" id="rdamaged" name="rcond" value="damaged">
+        <label for="rdamaged">damaged</label>
+      </fieldset>
       <p id="bill" role="status"></p>
       <table>
         <thead><tr>
