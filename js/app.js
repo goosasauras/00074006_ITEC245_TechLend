@@ -14,6 +14,9 @@ const add = (parent, tag, text) => {
   return node;
 };
 
+// adds up a list, the callback pick chooses which number to add
+const total = (list, pick) => list.reduce((sum, x) => sum + pick(x), 0);
+
 // draws the dashboard and report totals
 class board {
   constructor() {
@@ -24,8 +27,8 @@ class board {
   draw() {
     const open = loans.filter((l) => !l.ret);
     const over = open.filter((l) => l.daysover() > 0);
-    const owed = people.reduce((sum, p) => sum + p.bal, 0);
-    const charged = loans.reduce((sum, l) => sum + l.charges, 0);
+    const owed = total(people, (p) => p.bal);
+    const charged = total(loans, (l) => l.charges);
 
     // dashboard: loan counts and overdue list
     this.dash.replaceChildren();
