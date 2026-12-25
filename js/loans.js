@@ -1,6 +1,10 @@
 // marks late loans as overdue
 const markoverdue = () => {
-  loans.filter((l) => !l.ret && l.daysover() > 0).forEach((l) => (l.status = "overdue"));
+  // for loop checks each loan by its position
+  for (let i = 0; i < loans.length; i++) {
+    const l = loans[i];
+    if (!l.ret && l.daysover() > 0) l.status = "overdue";
+  }
   save();
 };
 
@@ -29,14 +33,17 @@ el("lform").addEventListener("submit", (ev) => {
 
   const item = items.find((i) => i.tag === d.tag);
   const dep = item.deposit();
+  const ref = nextref();
   item.lend();
-  loans.push(new loan(nextref(), d.tag, d.id, d.start, d.due, dep));
+  loans.push(new loan(ref, d.tag, d.id, d.start, d.due, dep));
   markoverdue();
   form.reset();
   el("lstart").value = today();
   drawloans();
   drawitems();
-  say("loan issued, deposit TT$" + dep.toFixed(2));
+  // this line stays on screen so the deposit can be read
+  el("bill").textContent = `${ref} issued, deposit TT$${dep.toFixed(2)}`;
+  say("loan issued");
 });
 
 // one listener handles every return button
@@ -71,4 +78,4 @@ drawloans();
 setInterval(() => {
   markoverdue();
   drawloans();
-}, 60000);
+}, 60000);                                                               nb
