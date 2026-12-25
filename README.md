@@ -2,7 +2,7 @@
 
 Campus equipment loan and maintenance system.
 
-- Name: your full name
+- Name:Leandra Joseph
 - Student ID: 00074006
 
 ## How to run
