@@ -80,4 +80,4 @@ drawloans();
 setInterval(() => {
   markoverdue();
   drawloans();
-}, 60000);                                                               nb
+}, 60000);                                                               
