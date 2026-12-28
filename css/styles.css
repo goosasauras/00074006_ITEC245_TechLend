@@ -36,9 +36,12 @@ table { display: block; overflow-x: auto; border-collapse: collapse; margin-top:
 
 th, td { padding: 0.5rem; text-align: left; border-bottom: 1px solid #ddd; }
 
-/* fields and filters fit the screen */
-input:not([type="radio"]), select { max-width: 100%; }
-form input, form select { width: 100%; }
+body.dark { color: #eee; background: #1b1f20; }
+body.dark h1 { color: #7fcbd3; }
+body.dark button, body.dark input, body.dark select { color: #eee; background: #2a3032; }
+body.dark button:hover { background: #3a4446; }
+.late { color: #a93434; font-weight: bold; }
+body.dark .late { color: #ff9a9a; }
 
 /* phones */
 @media (max-width: 600px) {
